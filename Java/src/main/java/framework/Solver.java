@@ -6,15 +6,15 @@ public abstract class Solver<T> {
 
     public abstract T parse(List<String> input);
 
-    public abstract double part1(T data) throws UnsupportedOperationException;
+    public abstract Number part1(T data) throws UnsupportedOperationException;
 
-    public abstract double part2(T data) throws UnsupportedOperationException;
+    public abstract Number part2(T data) throws UnsupportedOperationException;
 
-    public double solvePart1(List<String> input) throws UnsupportedOperationException {
+    public Number solvePart1(List<String> input) throws UnsupportedOperationException {
         return part1(parse(input));
     }
 
-    public double solvePart2(List<String> input) throws UnsupportedOperationException {
+    public Number solvePart2(List<String> input) throws UnsupportedOperationException {
         return part2(parse(input));
     }
 }

@@ -8,7 +8,16 @@ Each puzzle implements the `Solver` interface. A `parse`, `part1` and `part2` im
 ## Running a solution
 `Main` is used to run the puzzle on the full input. 
 Provide the year and day as program arguments:
-```2025 5```.
+```2025 5```. The easiest way to run is directly running `src/main/java/framework/Main.java` from intellij and adding the arguments in Run Configurations.
+It can also be run from the command line by executing: 
+```
+java -cp out/production/AdventOfCode main.java.framework.Main <year> <day>
+```
+The first time running, you may have to compile using: 
+```
+javac -d out (Get-ChildItem -Recurse -Filter *.java src\main\java).FullName
+``` 
+This has only been tested on windows.
 
 ## Running tests
 `TestMain` is used for testing puzzle examples separately from running the actual solution.

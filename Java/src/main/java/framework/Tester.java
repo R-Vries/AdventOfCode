@@ -53,7 +53,7 @@ public class Tester {
                 default -> throw new IllegalArgumentException("Invalid part: " + part);
             };
 
-            if (actual.equals(expected)) {
+            if (actual.longValue() == expected.longValue()) {
                 System.out.println(Color.green("Part " + part + " test: passed"));
             } else {
                 System.out.println(Color.red("Part " + part + " test: FAILED (expected " + expected + ", got " + actual + ")"));

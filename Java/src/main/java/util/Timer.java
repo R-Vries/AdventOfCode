@@ -4,15 +4,23 @@ import java.util.function.Supplier;
 
 public class Timer {
 
-    public record Result<T>(T result, long ms) {}
+    public record Result(Number result, long ms) {
+        public String formattedResult() {
+            if (result.doubleValue() == result.longValue()) {
+                return String.valueOf(result.longValue());
+            }
 
-    public static <T> Result<T> time(Supplier<T> action) {
+            return result.toString();
+        }
+    }
+
+    public static Result time(Supplier<Number> action) {
         long start = System.nanoTime();
 
-        T result = action.get();
+        Number result = action.get();
 
         long elapsed = System.nanoTime() - start;
 
-        return new Result<>(result, elapsed / 1_000_000);
+        return new Result(result, elapsed / 1_000_000);
     }
 }
