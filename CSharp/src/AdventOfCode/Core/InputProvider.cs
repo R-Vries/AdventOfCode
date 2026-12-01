@@ -6,7 +6,7 @@ public sealed class InputProvider
 {
     public string Load(int year, int day)
     {
-        string path = GetInputPath(year, day);
+        string path = PathHelper.GetInputPath(year, day);
 
         if (!File.Exists(path))
         {
@@ -17,14 +17,5 @@ public sealed class InputProvider
         }
 
         return File.ReadAllText(path);
-    }
-
-    private static string GetInputPath(int year, int day)
-    {
-        return Path.Combine(
-            "../../../Data",
-            year.ToString(),
-            "Inputs",
-            $"day{day:D2}.txt");
     }
 }
