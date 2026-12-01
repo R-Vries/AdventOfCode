@@ -21,10 +21,11 @@ bin/
 
 ### .NET ###
 obj/
-!CSharp/tests/
+
 
 ### Advent of Code ###
 cookie.txt
 inputs/
-tests/*
+Kotlin/**/tests/**
+Java/**/tests/**
 files/
