@@ -1,5 +1,3 @@
-using AdventOfCode.Years.Y2025;
-
 namespace AdventOfCode.Core;
 
 public static class SolverRegistry
@@ -8,7 +6,8 @@ public static class SolverRegistry
     {
         return (year, day) switch
         {
-            (2025, 1) => new Day01(),
+            (2025, 1) => new Years.Y2025.Day01(),
+            (2026, 1) => new Years.Y2026.Day01(),
             _ => throw new NotImplementedException()
         };
     }
