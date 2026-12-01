@@ -1,12 +1,13 @@
 # Advent of Code
 
-This repository contains my solutions to Advent of Code, implemented in three different languages:
+This repository contains my solutions to Advent of Code, implemented in four different languages:
 
+- C#
 - Kotlin
 - Java
 - Python
 
-Each language has its own self-contained project located in a separate directory. This is because I use Advent of Code to practice (new) programming languages. In 2025, I am working in Kotlin.
+Each language has its own self-contained project located in a separate directory. This is because I use Advent of Code to practice (new) programming languages. In 2026, I am working in C#.
 
 ## Repository Structure
 ```
@@ -14,6 +15,10 @@ AdventOfCode/
 ├── README.md            # You're reading this
 ├── cookie.txt           # (Ignored by Git) shared session cookie for all projects
 │
+├── CSharp/
+│   ├── README.md        # C# .NET project
+│   └── src/...
+|
 ├── Kotlin/              # Kotlin Gradle project
 │   ├── README.md
 │   └── src/...
@@ -29,11 +34,17 @@ AdventOfCode/
 
 ### cookie.txt
 
-All three projects use Advent of Code requests requiring a session cookie.
+All four projects use Advent of Code requests requiring a session cookie.
 A single cookie.txt is stored at the repository root and read by each project.
 This file is git-ignored and must be created manually.
 
 ## Language-Specific Projects
+### C# project (/CSharp)
+
+A .NET-based C# project with structured packages, utilities, and solver classes. Contains solutions mostly for 2026 puzzles.
+
+Read more in [CSharp/README.md](CSharp/README.md)
+
 ### Kotlin Project (/Kotlin)
 
 A full Gradle-based Kotlin project with structured packages, utilities, and solver classes. Contains solutions mostly for 2025 puzzles.
