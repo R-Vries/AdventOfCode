@@ -22,6 +22,9 @@ public static class PathHelper
     {
         return Path.Combine(
             GetRepositoryRoot(),
+            "CSharp",
+            "src",
+            "AdventOfCode",
             "Data",
             year.ToString(),
             "Inputs",

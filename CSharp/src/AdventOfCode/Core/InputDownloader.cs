@@ -9,8 +9,6 @@ public sealed class InputDownloader
         string root = PathHelper.GetRepositoryRoot();
         string cookiePath = Path.Combine(root, "cookie.txt");
 
-        Console.WriteLine($"Looking for cookie at: {Path.GetFullPath(cookiePath)}");
-
         if (!File.Exists(cookiePath))
         {
             throw new FileNotFoundException(
