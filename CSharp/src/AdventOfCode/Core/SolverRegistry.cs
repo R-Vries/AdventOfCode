@@ -8,6 +8,7 @@ public static class SolverRegistry
         {
             (2025, 1) => new Years.Y2025.Day01(),
             (2026, 1) => new Years.Y2026.Day01(),
+            (2026, 2) => new Years.Y2026.Day02(),
             _ => throw new NotImplementedException()
         };
     }
