@@ -6,7 +6,7 @@ public abstract class Solver<T> : ISolver
     public abstract object Part1(T input);
     public abstract object Part2(T input); 
 
-    object ISolver.Part1(String input)
+    object ISolver.Part1(string input)
         => Part1(Parse(input));
 
     object ISolver.Part2(string input)

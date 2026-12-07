@@ -68,6 +68,7 @@ public sealed class Day$dayPadded : Solver<object>
 if (-not (Test-Path $testFile)) {
 @"
 using AdventOfCode.Years.Y$year;
+using AdventOfCode.Core;
 
 namespace AdventOfCode.Tests.Y$year;
 
@@ -80,16 +81,26 @@ public sealed class Day$dayPadded`Tests : DayTestBase
     [Fact]
     public void Part1()
     {
-        var solver = new Day$dayPadded();
+        ISolver solver = new Day$dayPadded();
 
         var actual =
-            solver.Part1(
-                solver.Parse(GetInput()))
-            .ToString();
+            solver.Part1(Input).ToString();
 
-        Assert.Equal(
-            GetExpectedPart1(),
-            actual);
+        Assert.Equal(ExpectedPart1, actual);
+    }
+
+    [Fact]
+    public void Part2()
+    {
+        if (ExpectedPart2 is null) 
+        {
+            return;
+        }
+        ISolver solver = new Day$dayPadded();
+
+        var actual = solver.Part2(Part2Input).ToString();
+
+        Assert.Equal(ExpectedPart2, actual);
     }
 }
 "@ | Set-Content $testFile

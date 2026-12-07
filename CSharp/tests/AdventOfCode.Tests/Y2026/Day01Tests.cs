@@ -1,4 +1,5 @@
 using AdventOfCode.Years.Y2026;
+using AdventOfCode.Core;
 
 namespace AdventOfCode.Tests.Y2026;
 
@@ -11,15 +12,25 @@ public sealed class Day01Tests : DayTestBase
     [Fact]
     public void Part1()
     {
-        var solver = new Day01();
+        ISolver solver = new Day01();
 
         var actual =
-            solver.Part1(
-                solver.Parse(GetInput()))
-            .ToString();
+            solver.Part1(Input).ToString();
 
-        Assert.Equal(
-            GetExpectedPart1(),
-            actual);
+        Assert.Equal(ExpectedPart1, actual);
+    }
+
+    [Fact]
+    public void Part2()
+    {
+        if (ExpectedPart2 is null) 
+        {
+            return;
+        }
+        ISolver solver = new Day01();
+
+        var actual = solver.Part2(Part2Input).ToString();
+
+        Assert.Equal(ExpectedPart2, actual);
     }
 }

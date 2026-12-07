@@ -5,22 +5,34 @@ public abstract class DayTestBase
     protected abstract string Year { get; }
     protected abstract string Day { get; }
 
-    protected string GetInput()
+    protected string Input
     {
-        return Read("input.txt");           
+        get { return Read("input.txt")!; } 
     }
 
-    protected string GetExpectedPart1()
+    protected string Part2Input
     {
-        return Read("part1.txt");
+        get
+        {
+            string path = Path.Combine(
+                GetTestPath(),
+                "input2.txt");
+
+            return File.Exists(path)
+                ? File.ReadAllText(path)
+                : Input;
+        }
     }
 
-    // protected string GetExpectedPart2(int year, int day)
-    // {
-    //     return File.ReadAllText(
-    //         PathHelper.GetPart2AnswerPath(year, day))
-    //         .Trim();
-    // }
+    protected string ExpectedPart1
+    {
+        get { return Read("part1.txt")!; }
+    }
+
+    protected string? ExpectedPart2
+    {
+        get { return Read("part2.txt"); }
+    }
 
     private string GetTestPath()
     {
@@ -34,8 +46,12 @@ public abstract class DayTestBase
         );
     }
 
-    private string Read(string file)
+    private string? Read(string file)
     {
-        return File.ReadAllText(Path.Combine(GetTestPath(), file)).Trim();
+        string path = Path.Combine(GetTestPath(), file);
+
+        return File.Exists(path)
+            ? File.ReadAllText(path).Trim()
+            : null;
     }
 }

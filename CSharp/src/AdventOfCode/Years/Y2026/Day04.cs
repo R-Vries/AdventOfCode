@@ -8,6 +8,7 @@ public class Day04: Solver<List<String>>
     {
         return input
             .Split('\n', StringSplitOptions.RemoveEmptyEntries)
+            .Select(line => line.Trim())
             .ToList();
     }
 

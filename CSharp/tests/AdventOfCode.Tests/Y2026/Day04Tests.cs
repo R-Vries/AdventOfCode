@@ -1,42 +1,36 @@
 using AdventOfCode.Years.Y2026;
+using AdventOfCode.Core;
 
 namespace AdventOfCode.Tests.Y2026;
 
-public sealed class Day04Tests: DayTestBase
+public sealed class Day04Tests : DayTestBase
 {
     protected override string Year => "2026";
+
     protected override string Day => "04";
 
     [Fact]
     public void Part1()
     {
-        var solver = new Day04();
-
-        var input = File.ReadAllText(
-            Path.Combine(
-                PathHelper.GetRepositoryRoot(),
-                "tests",
-                "AdventOfCode.Tests",
-                "TestData",
-                "2026",
-                "Day04",
-                "input.txt"));
-
-        var expected = File.ReadAllText(
-            Path.Combine(
-                PathHelper.GetRepositoryRoot(),
-                "tests",
-                "AdventOfCode.Tests",
-                "TestData",
-                "2026",
-                "Day04",
-                "part1.txt")).Trim();
+        ISolver solver = new Day04();
 
         var actual =
-            solver.Part1(
-                solver.Parse(input))
-            .ToString();
+            solver.Part1(Input).ToString();
 
-        Assert.Equal(expected, actual);
+        Assert.Equal(ExpectedPart1, actual);
+    }
+
+    [Fact]
+    public void Part2()
+    {
+        if (ExpectedPart2 is null) 
+        {
+            return;
+        }
+        ISolver solver = new Day04();
+
+        var actual = solver.Part2(Part2Input).ToString();
+
+        Assert.Equal(ExpectedPart2, actual);
     }
 }
