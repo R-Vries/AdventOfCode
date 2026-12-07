@@ -28,5 +28,5 @@ else
         : int.Parse(dayInput);
 }
 
-var runner = new Runner();
-runner.Run(year, day);
+var runner = new Runner(year, day);
+runner.Run();
