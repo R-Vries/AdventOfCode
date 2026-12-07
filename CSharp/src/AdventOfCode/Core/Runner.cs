@@ -4,16 +4,29 @@ public sealed class Runner
 {
     public void Run(int year, int day)
     {
-        var solver = SolverRegistry.Get(year, day);
+        var typeName =
+            $"AdventOfCode.Years.Y{year}.Day{day:D2}";
 
-        var inputProvider = new InputProvider();
+        Type? type = Type.GetType(typeName);
 
-        var input = inputProvider.Load(year, day);
+        if (type is null)
+        {
+            throw new InvalidOperationException(
+                $"Could not find solver '{typeName}'.");
+        }
 
-        Console.WriteLine($"Year {year} Day {day}");
-        Console.WriteLine();
+        if (Activator.CreateInstance(type) is not ISolver solver)
+        {
+            throw new InvalidOperationException(
+                $"'{typeName}' does not implement ISolver.");
+        }
 
-        Console.WriteLine($"Part 1: {solver.Part1(input)}");
-        Console.WriteLine($"Part 2: {solver.Part2(input)}");
+        var input = InputProvider.Load(year, day);
+
+        Console.WriteLine(
+            $"Part 1: {solver.Part1(input)}");
+
+        Console.WriteLine(
+            $"Part 2: {solver.Part2(input)}");
     }
 }

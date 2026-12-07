@@ -4,7 +4,7 @@ namespace AdventOfCode.Core;
 
 public sealed class InputProvider
 {
-    public string Load(int year, int day)
+    public static string Load(int year, int day)
     {
         string path = PathHelper.GetInputPath(year, day);
 

@@ -6,7 +6,7 @@ public static class PathHelper
 
         while (directory != null)
         {
-            if (File.Exists(Path.Combine(directory.FullName, "AdventOfCode.slnx")))
+            if (Directory.Exists(Path.Combine(directory.FullName, ".git")))
             {
                 return directory.FullName;
             }
@@ -22,6 +22,7 @@ public static class PathHelper
     {
         return Path.Combine(
             GetRepositoryRoot(),
+            "CSharp",
             "src",
             "AdventOfCode",
             "Data",

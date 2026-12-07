@@ -38,6 +38,7 @@ public abstract class DayTestBase
     {
         return Path.Combine(
             PathHelper.GetRepositoryRoot(),
+                "CSharp",
                 "tests",
                 "AdventOfCode.Tests",
                 "TestData",
