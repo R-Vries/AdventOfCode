@@ -1,14 +1,16 @@
-using System.Runtime.InteropServices;
 using AdventOfCode.Core;
 
 namespace AdventOfCode.Years.Y2026;
 
-public sealed class Day05 : Solver<List<Day05.IOperation>>
+public sealed class Day05 : Solver<HashSet<Day05.IOperation>>
 {
-    public override List<IOperation> Parse(string input)
+    public override HashSet<IOperation> Parse(string input)
     {
         var operations  = input.Split(" ");
-        List<IOperation> result = [];
+        HashSet<IOperation> result = [];
+
+        // could have probably done this with lambda expressions
+        // but now there are nicely readable classes for each operation
         foreach (string operation in operations)
         {
             if (operation.Contains('*'))
@@ -34,27 +36,30 @@ public sealed class Day05 : Solver<List<Day05.IOperation>>
         return result;
     }
 
+    // helper function to extract the number from a single operation in the input string
+    // [*A] for example, will extract A from the string
     private static int Extract(string operation, int index)
     {
         return (int) char.GetNumericValue(operation[index]);
     }
 
-    public override object Part1(List<IOperation> input)
+    public override object Part1(HashSet<IOperation> input)
     {
         var numbers = new HashSet<int>();
 
-        for (int i = 0; i < input.Count; i++)
+        // apply all operations in all combinations of 1, 2, and 3 operations
+        foreach (var operation in input)
         {
-            var current = input[i].Apply(0);
+            var current = operation.Apply(0);
             numbers.Add(current);
 
-            for (int j = 0; j < input.Count; j++)
+            foreach (var operation2 in input)
             {
-                var second = input[j].Apply(current);
+                var second = operation2.Apply(current);
                 numbers.Add(second);
-                for (int k = 0; k < input.Count; k++)
+                foreach (var operation3 in input)
                 {
-                    var third = input[k].Apply(second);
+                    var third = operation3.Apply(second);
                     numbers.Add(third);
                 }
             }
@@ -62,9 +67,32 @@ public sealed class Day05 : Solver<List<Day05.IOperation>>
         return numbers.Sum();
     }
 
-    public override object Part2(List<IOperation> input)
+    public override object Part2(HashSet<IOperation> input)
     {
-        throw new NotImplementedException();
+        // explore all possible combinations of operations recursively
+        var results = new HashSet<int>();
+        Explore(input, 0, results);
+
+        return results.Sum();
+    }
+
+    private static void Explore(HashSet<IOperation> operations, int current, HashSet<int> results)
+    {
+        // try each operation on the current number and explore further
+        foreach (var operation in operations)
+        {
+            var next = operation.Apply(current);
+            // only explore 4-digit numbers
+            if (next > 9999)
+            {
+                continue;
+            }
+            // only explore numbers that haven't been seen yet
+            if (results.Add(next))
+            {
+                Explore(operations, next, results);
+            }
+        }
     }
 
     // ---------------------------- Operations -------------------------------------
