@@ -14,6 +14,14 @@ public sealed class Day01Tests : DayTestBase
     {
         ISolver solver = new Day01();
 
+        if (Input is null)
+        {
+            throw new FileNotFoundException(
+                $"Test file for Part 1 does not exist. " +
+                $"Run new-day.ps1 first."
+            );
+        }
+
         var actual =
             solver.Part1(Input).ToString();
 
