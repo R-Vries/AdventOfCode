@@ -1,20 +1,10 @@
-using AdventOfCode.Core;
-
 namespace AdventOfCode.Years.Y2026;
 
-public class Day04: Solver<List<String>>
+public class Day04: StringSolver
 {
-    public override List<String> Parse(string input)
+    public override object Part1(List<string> input)
     {
-        return input
-            .Split('\n', StringSplitOptions.RemoveEmptyEntries)
-            .Select(line => line.Trim())
-            .ToList();
-    }
-
-    public override object Part1(List<String> input)
-    {
-        return input.Sum(barcode => Price(barcode));
+        return input.Sum(Price);
     }
 
     private static int Price(string barcode)
@@ -45,9 +35,9 @@ public class Day04: Solver<List<String>>
         throw new Exception("No valid price found");
     }
 
-    public override object Part2(List<String> input)
+    public override object Part2(List<string> input)
     {
-        string barcode = String.Join("", input);
+        string barcode = string.Join("", input);
         return Price(barcode);
     }
 }

@@ -1,17 +1,7 @@
-using AdventOfCode.Core;
-
 namespace AdventOfCode.Years.Y2026;
 
-public class Day01: Solver<List<int>>
+public class Day01: IntSolver
 {
-    public override List<int> Parse(string input)
-    {
-        return [..input
-            .Split('\n', StringSplitOptions.RemoveEmptyEntries)
-            .Select(int.Parse)
-            ];
-    }
-
     public override object Part1(List<int> input)
     {
         return input
