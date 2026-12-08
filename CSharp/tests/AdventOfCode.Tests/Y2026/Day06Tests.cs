@@ -27,9 +27,18 @@ public sealed class Day06Tests : DayTestBase
         {
             return;
         }
-        ISolver solver = new Day06();
+        var solver = new Day06
+        {
+            targets = new Dictionary<int, (int x, int y)>
+            {
+                { 1, (11, 20) },
+                { 2, (10, 22) },
+                { 3, (12, 20) }
+            },
+            goalID = 7
+        };
 
-        var actual = solver.Part2(Part2Input).ToString();
+        var actual = solver.Part2(solver.Parse(Part2Input)).ToString();
 
         Assert.Equal(ExpectedPart2, actual);
     }
