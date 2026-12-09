@@ -20,7 +20,7 @@ public sealed class Day08 : Solver<(string seed, int start, int length)>
         return extended.Substring(input.start-1, input.length);
     }
 
-    private static string Algorithm(string seed, int length)
+    private static string Algorithm(string seed, long length)
     {
         // seed is 1-indexed in the problem definition
         int n = 1;
@@ -36,6 +36,7 @@ public sealed class Day08 : Solver<(string seed, int start, int length)>
 
     public override object Part2((string seed, int start, int length) input)
     {
-        throw new NotImplementedException();
+        var extended = Algorithm(input.seed, input.start + input.length + 100000000000000);
+        return extended.Substring(input.start-1, input.length);
     }
 }
