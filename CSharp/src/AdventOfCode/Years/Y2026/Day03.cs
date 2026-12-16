@@ -1,8 +1,8 @@
-using AdventOfCode.Core;
+using AdventOfCode.Solvers;
 
 namespace AdventOfCode.Years.Y2026;
 
-public class Day03: Solver<char[][]>
+public class Day03: GridSolver
 {
     public override char[][] Parse(string input)
     {

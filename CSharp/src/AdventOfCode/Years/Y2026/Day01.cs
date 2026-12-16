@@ -1,3 +1,5 @@
+using AdventOfCode.Solvers;
+
 namespace AdventOfCode.Years.Y2026;
 
 public class Day01: IntSolver
