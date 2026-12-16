@@ -1,6 +1,7 @@
-namespace AdventOfCode.Years.Y2026;
-
+using AdventOfCode.Solvers;
 using Microsoft.Z3;
+
+namespace AdventOfCode.Years.Y2026;
 
 public sealed class Day07 : StringSolver
 {
